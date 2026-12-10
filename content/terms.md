@@ -2,7 +2,7 @@
 
 **Última atualização:** 10/12/2026
 
-Bem-vindo ao **Gotaju** (https://gotaju.vercel.app), um projeto de estudo oferecido por **J2S Software**. Ao criar uma conta ou usar o site, você concorda com estes Termos e com a [Política de Privacidade](/privacidade).
+Bem-vindo ao **Gotaju** (https://gotaju-psi.vercel.app), um projeto de estudo oferecido por **J2S Software**. Ao criar uma conta ou usar o site, você concorda com estes Termos e com a [Política de Privacidade](/privacidade).
 
 ## 1. O que é o Gotaju
 O Gotaju é um **mural gratuito e independente** onde pessoas publicam pedidos de doação de sangue e doadores encontram onde e para quem doar no estado de Sergipe.

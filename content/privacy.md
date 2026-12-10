@@ -2,7 +2,7 @@
 
 **Última atualização:** 10/12/2026
 
-O **Gotaju** (https://gotaju.vercel.app) é um mural on-line, gratuito e independente, que conecta pessoas que precisam de doação de sangue a doadores no estado de Sergipe. Esta Política explica quais dados pessoais coletamos, por que, por quanto tempo os guardamos e quais são os seus direitos, conforme a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — **LGPD**) e o Marco Civil da Internet (Lei nº 12.965/2014).
+O **Gotaju** (https://gotaju-psi.vercel.app) é um mural on-line, gratuito e independente, que conecta pessoas que precisam de doação de sangue a doadores no estado de Sergipe. Esta Política explica quais dados pessoais coletamos, por que, por quanto tempo os guardamos e quais são os seus direitos, conforme a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — **LGPD**) e o Marco Civil da Internet (Lei nº 12.965/2014).
 
 **O Gotaju não tem vínculo com hemocentros.** Não coletamos sangue, não fazemos triagem e não temos acesso a dados dos locais de coleta.
 

@@ -68,7 +68,7 @@ export function ShareImage({
         </div>
       </div>
 
-      <div style={{ fontSize: 28, color: "#6b5b5e" }}>gotaju.vercel.app · Doação de sangue em Sergipe</div>
+      <div style={{ fontSize: 28, color: "#6b5b5e" }}>gotaju-psi.vercel.app · Doação de sangue em Sergipe</div>
     </div>
   );
 }
