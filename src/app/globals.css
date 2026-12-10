@@ -1,26 +1,233 @@
 @import "tailwindcss";
 
+/* Gotaju palette: blood red as the main color, warm neutrals. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --background: #fff8f6;
+  --surface: #ffffff;
+  --foreground: #241517;
+  --muted: #6b5659;
+  --border: #f0e1e1;
+  --primary: #b3121f;
+  --primary-hover: #8f0e19;
+  --primary-strong: #7a0b15;
+  --primary-soft: #fde8ea;
+  --on-primary: #ffffff;
+  --shadow-card: 0 1px 2px rgb(122 11 21 / 0.05), 0 4px 16px -4px rgb(122 11 21 / 0.08);
+  --shadow-card-hover: 0 2px 4px rgb(122 11 21 / 0.06), 0 12px 28px -8px rgb(122 11 21 / 0.18);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #140e0f;
+    --surface: #1e1617;
+    --foreground: #f5eced;
+    --muted: #b8a6a9;
+    --border: #3a2d2f;
+    --primary: #f0525e;
+    --primary-hover: #ff7a84;
+    --primary-strong: #ffb3b9;
+    --primary-soft: #3b1a1e;
+    --on-primary: #1a0b0d;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-card-hover: 0 8px 24px -8px rgb(0 0 0 / 0.6);
   }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-mono: var(--font-geist-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+/* Shared building blocks, so every page gets the same buttons, cards and notices. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    transition:
+      background-color 150ms,
+      border-color 150ms,
+      color 150ms,
+      transform 150ms,
+      box-shadow 150ms;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--on-primary);
+    box-shadow: 0 4px 14px -4px rgb(179 18 31 / 0.45);
+  }
+  .btn-primary:hover {
+    background: var(--primary-hover);
+  }
+  .btn-secondary {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--foreground);
+  }
+  .btn-secondary:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .btn-ghost {
+    border: 1.5px solid var(--primary);
+    color: var(--primary);
+  }
+  .btn-ghost:hover {
+    background: var(--primary-soft);
+  }
+
+  .card {
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+  }
+  .card-link {
+    transition:
+      transform 200ms,
+      box-shadow 200ms,
+      border-color 200ms;
+  }
+  .card-link:hover,
+  .card-link:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .notice {
+    border-radius: 1rem;
+    border-left: 4px solid var(--primary);
+    background: var(--primary-soft);
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .field {
+    border: 1.5px solid var(--border);
+    border-radius: 0.875rem;
+    background: var(--background);
+    padding: 0.5rem 0.875rem;
+  }
+  .field:focus {
+    border-color: var(--primary);
+    outline: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+/* Long texts from content/*.md (Terms, Privacy, Can I donate?). */
+.long-text {
+  line-height: 1.7;
+}
+.long-text h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.long-text h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.long-text p,
+.long-text ul,
+.long-text ol,
+.long-text table,
+.long-text blockquote {
+  margin: 0 0 1rem;
+}
+.long-text ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+.long-text ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+.long-text li + li {
+  margin-top: 0.25rem;
+}
+.long-text a {
+  color: var(--primary);
+  font-weight: 500;
+  text-decoration: underline;
+}
+.long-text blockquote {
+  border-left: 4px solid var(--primary);
+  background: var(--primary-soft);
+  border-radius: 0 0.5rem 0.5rem 0;
+  padding: 0.75rem 1rem;
+}
+.long-text blockquote p:last-child {
+  margin-bottom: 0;
+}
+.long-text table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.long-text th,
+.long-text td {
+  border: 1px solid var(--border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.long-text th {
+  background: var(--surface);
+  font-weight: 600;
+}
+.long-text code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+/* Visible focus for keyboard users. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }

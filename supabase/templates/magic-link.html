@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <body style="margin:0;padding:24px;background:#fffaf9;font-family:Arial,Helvetica,sans-serif;color:#1f1517;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;margin:0 auto;background:#ffffff;border:1px solid #eadfe0;border-radius:16px;">
+      <tr>
+        <td style="padding:32px;">
+          <p style="margin:0 0 8px;font-size:20px;font-weight:bold;color:#b3121f;">Gotaju</p>
+          <h1 style="margin:0 0 16px;font-size:22px;">Seu link para entrar</h1>
+          <p style="margin:0 0 24px;line-height:1.5;">
+            Clique no botão abaixo para entrar no Gotaju. O link vale por 1 hora e só pode ser usado uma vez.
+          </p>
+          <p style="margin:0 0 24px;">
+            <a href="{{ .SiteURL }}/auth/confirmar?token_hash={{ .TokenHash }}&type=email"
+               style="display:inline-block;background:#b3121f;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 24px;border-radius:8px;">
+              Entrar no Gotaju
+            </a>
+          </p>
+          <p style="margin:0;font-size:13px;line-height:1.5;color:#6b5b5e;">
+            Se não foi você que pediu, ignore este e-mail: ninguém entra na sua conta sem clicar no link.
+          </p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

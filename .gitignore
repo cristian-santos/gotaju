@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# exemplo de variáveis (sem segredos) pode ir para o Git
+!.env.example
+
+# planning docs (kept locally, not published)
+/PROJETO.md
+/PLANO_MVP.md
+/PUBLICACAO.md
